@@ -1682,14 +1682,25 @@
       });
 
       /* ── Hero tab pills ── */
-      document.querySelectorAll('.hero-tabs a').forEach((a) => {
+      const pills = document.querySelectorAll('.hero-tabs a');
+
+      pills.forEach(a => {
         a.addEventListener('click', () => {
-          document
-            .querySelectorAll('.hero-tabs a')
-            .forEach((x) => x.classList.remove('pill-active'));
+          pills.forEach(x => x.classList.remove('pill-active'));
           a.classList.add('pill-active');
         });
       });
+
+      /* Reset buttons when returning home */
+      const homeObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            pills.forEach(a => a.classList.remove('pill-active'));
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      homeObserver.observe(document.getElementById('home'));
     </script>
   </body>
 </html>
